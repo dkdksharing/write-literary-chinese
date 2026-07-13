@@ -1,14 +1,14 @@
-# write-literary-chinese
+# 文字知味 · Writing Palate: Chinese
 
-> 讓材料先於答案，讓中文保留責任、關係與呼吸。
+> 讓品味進入文字，讓文字仍然是你。
 >
-> 让材料先于答案，让中文保留责任、关系与呼吸。
+> 让品味进入文字，让文字仍然是你。
 
-A Codex Skill for trustworthy Chinese drafting, revision, and literary diagnosis.
+A personalized Chinese editing and taste-learning Skill for Codex. The technical invocation remains `$write-literary-chinese` during the naming transition.
 
 ## 繁體中文介紹
 
-`write-literary-chinese` 是一個為中文寫作與修訂而設的 Codex Skill。它不是 AI 檢測器，也不靠禁詞、錯字、碎句或硬塞口語來「扮人」。
+「文字知味」是一個以品味學習、共同改稿與去 AI 味為核心的中文 Codex Skill。它透過對話、正反例和可撤回的選擇，逐步理解使用者如何判斷文字，再在不改變原意、事實與真實邊界的前提下協助修訂。它不是 AI 檢測器，也不靠禁詞、錯字、碎句或硬塞口語來「扮人」。
 
 它先分辨功能性文本、文學創作與現稿診斷，再保護事實、責任、關係、語域與敘事權限。只有在這些硬邊界穩定後，才處理中文句法、節奏、香港／粵語語感，以及作品本身是否值得讀。
 
@@ -16,7 +16,7 @@ A Codex Skill for trustworthy Chinese drafting, revision, and literary diagnosis
 
 ## 简体中文介绍
 
-`write-literary-chinese` 是一个为中文写作与修订而设的 Codex Skill。它不是 AI 检测器，也不靠禁词、错字、碎句或硬塞口语来“装得像人”。
+「文字知味」是一个以品味学习、共同改稿与去 AI 味为核心的中文 Codex Skill。它通过对话、正反例和可撤回的选择，逐步理解用户如何判断文字，再在不改变原意、事实与真实性边界的前提下协助修订。它不是 AI 检测器，也不靠禁词、错字、碎句或硬塞口语来“装得像人”。
 
 它先区分功能性文本、文学创作与现稿诊断，再保护事实、责任、关系、语域与叙事权限。只有在这些硬边界稳定后，才处理中文句法、节奏、香港／粤语语感，以及作品本身是否值得读。
 
@@ -128,6 +128,15 @@ git clone https://github.com/dkdksharing/write-literary-chinese.git \
 ## 使用方法／使用方法
 
 最穩定的做法，是在提示中寫清楚任務、語域、受保護材料、不可新增內容和交付格式。
+
+### 先校準品味，再共同改稿
+
+```text
+Use $write-literary-chinese.
+先不要改稿。請用多輪對話了解我如何判斷文字：每次只問一題，每三輪整理一次你暫時學到的選擇規律，並讓我修正。這次只限本次對話，不要聲稱已長期記住。
+```
+
+若要長期保存，必須另行明確同意建立外置 `features_only` profile。這是 preference learning／profile-conditioned writing，不是修改模型權重的 fine-tuning；目前仍需要主機提供可解析的 profile ID，否則不能承諾下一個 task 會自動找回。
 
 ### 繁體中文範本
 

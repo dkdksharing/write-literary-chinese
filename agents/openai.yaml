@@ -1,4 +1,4 @@
 interface:
-  display_name: "Literary Chinese Writing"
-  short_description: "Write and revise trustworthy Chinese across literary and practical forms"
-  default_prompt: "Use $write-literary-chinese. First classify the task, then load only the routed references. Preserve facts, commitments, relationships, regional voice, and truth boundaries."
+  display_name: "文字知味 · Writing Palate: Chinese"
+  short_description: "Learn your taste, then refine Chinese writing without losing you"
+  default_prompt: "Use $write-literary-chinese. Decide whether I want taste calibration, collaborative writing, or profile management. Preserve my meaning, facts, relationships, regional voice, and truth boundaries; never claim long-term memory unless a persistent profile was actually resolved."
