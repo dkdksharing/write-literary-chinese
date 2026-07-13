@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dkdksharing/write-literary-chinese/main/schemas/taste-profile-v1.schema.json",
+  "title": "Literary Chinese derived taste snapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "axis_schema_version", "profile_id", "persistence", "storage_mode", "updated_at", "total_event_count", "active_preference_event_count", "undone_event_ids", "languages", "profile_summary"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "axis_schema_version": {"const": 1},
+    "profile_id": {"type": "string", "format": "uuid"},
+    "persistence": {"enum": ["persistent", "session_only"]},
+    "storage_mode": {"const": "features_only"},
+    "updated_at": {"oneOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]},
+    "total_event_count": {"type": "integer", "minimum": 0},
+    "active_preference_event_count": {"type": "integer", "minimum": 0},
+    "undone_event_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "format": "uuid"}},
+    "languages": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zh-Hant": {"$ref": "#/$defs/language"},
+        "zh-HK": {"$ref": "#/$defs/language"},
+        "yue": {"$ref": "#/$defs/language"},
+        "en": {"$ref": "#/$defs/language"}
+      }
+    },
+    "profile_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zh-Hant": {"$ref": "#/$defs/summary"},
+        "zh-HK": {"$ref": "#/$defs/summary"},
+        "yue": {"$ref": "#/$defs/summary"},
+        "en": {"$ref": "#/$defs/summary"}
+      }
+    }
+  },
+  "$defs": {
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["axis_schema_version", "layers"],
+      "properties": {
+        "axis_schema_version": {"const": 1},
+        "layers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reader_taste", "author_voice", "task_voice"],
+          "properties": {
+            "reader_taste": {"$ref": "#/$defs/layer"},
+            "author_voice": {"$ref": "#/$defs/layer"},
+            "task_voice": {"$ref": "#/$defs/layer"}
+          }
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contexts"],
+      "properties": {"contexts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/contextBucket"}}}
+    },
+    "contextBucket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["context", "axes"],
+      "properties": {
+        "context": {"type": "object", "additionalProperties": {"type": "string"}},
+        "axes": {"type": "object", "additionalProperties": {"$ref": "#/$defs/axis"}}
+      }
+    },
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["values", "declaration", "preference", "confidence", "status", "comparison_count", "needs_recheck"],
+      "properties": {
+        "values": {"type": "object", "additionalProperties": {"$ref": "#/$defs/valueStats"}},
+        "declaration": {"oneOf": [{"$ref": "#/$defs/declaration"}, {"type": "null"}]},
+        "preference": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "status": {"enum": ["generic", "learning", "provisional", "stable_in_context"]},
+        "comparison_count": {"type": "integer", "minimum": 0},
+        "needs_recheck": {"type": "boolean"}
+      }
+    },
+    "valueStats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["weight", "count", "task_ids"],
+      "properties": {
+        "weight": {"type": "number", "minimum": 0},
+        "count": {"type": "integer", "minimum": 0},
+        "task_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "format": "uuid"}}
+      }
+    },
+    "declarationValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["weight", "count", "task_ids", "event_ids", "sources"],
+      "properties": {
+        "weight": {"type": "number", "minimum": 0},
+        "count": {"type": "integer", "minimum": 1},
+        "task_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "format": "uuid"}},
+        "event_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "format": "uuid"}},
+        "sources": {"type": "array", "uniqueItems": true, "items": {"enum": ["explicit_declaration", "manual_confirmed_edit", "advanced_annotated"]}}
+      }
+    },
+    "declaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "value", "leading_value", "confidence", "values"],
+      "properties": {
+        "status": {"enum": ["confirmed", "needs_recheck"]},
+        "value": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+        "leading_value": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "values": {"type": "object", "additionalProperties": {"$ref": "#/$defs/declarationValue"}}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["learning_status", "axis_status_counts", "valid_comparison_count", "context_count", "broad_calibration"],
+      "properties": {
+        "learning_status": {"enum": ["generic", "learning", "provisional", "stable_in_context"]},
+        "axis_status_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["generic", "learning", "provisional", "stable_in_context"],
+          "properties": {
+            "generic": {"type": "integer", "minimum": 0},
+            "learning": {"type": "integer", "minimum": 0},
+            "provisional": {"type": "integer", "minimum": 0},
+            "stable_in_context": {"type": "integer", "minimum": 0}
+          }
+        },
+        "valid_comparison_count": {"type": "integer", "minimum": 0},
+        "context_count": {"type": "integer", "minimum": 0},
+        "broad_calibration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["eligible_for_blind_test", "validated", "requires_held_out_validation"],
+          "properties": {
+            "eligible_for_blind_test": {"type": "boolean"},
+            "validated": {"const": false},
+            "requires_held_out_validation": {"const": true}
+          }
+        }
+      }
+    }
+  }
+}

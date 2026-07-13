@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dkdksharing/write-literary-chinese/main/schemas/choice-event-v1.schema.json",
+  "title": "Literary Chinese features-only preference event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "axis_schema_version", "event_id", "event_type", "created_at", "language", "payload"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "axis_schema_version": {"const": 1},
+    "event_id": {"type": "string", "format": "uuid"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "language": {"enum": ["zh-Hant", "zh-HK", "yue", "en"]},
+    "event_type": {"enum": ["choice_recorded", "declaration_recorded", "event_undone"]},
+    "payload": {"type": "object"}
+  },
+  "$defs": {
+    "layer": {"enum": ["reader_taste", "author_voice", "task_voice"]},
+    "axis": {
+      "enum": ["density", "sentence_rhythm", "register", "narrative_distance", "directness", "imagery", "emotional_temperature", "structure", "humor", "ending_closure", "explanation_level", "allusion_density", "regional_marking", "cantonese_marking", "sentence_cadence", "lexical_register"]
+    },
+    "value": {
+      "enum": ["sparse", "balanced", "lush", "compressed", "expansive", "colloquial", "neutral", "formal", "classical_tinted", "quoted_exact", "intimate", "detached", "oblique", "explicit", "concrete", "abstract", "cool", "warm", "intense", "linear", "associative", "fragmentary", "dry", "playful", "open", "resonant", "resolved", "restrained", "none", "light", "dense", "moderate", "strong", "clipped", "periodic", "plain", "elevated"]
+    },
+    "context": {
+      "type": "object",
+      "maxProperties": 8,
+      "additionalProperties": false,
+      "properties": {
+        "genre": {"enum": ["essay", "memoir", "fiction", "poetry", "speech", "letter", "review", "commentary", "social_post", "workplace", "functional", "translation"]},
+        "audience_relation": {"enum": ["private", "public", "professional", "family", "peer", "supervisor", "client", "intimate", "general", "specialist"]},
+        "channel": {"enum": ["long_form", "short_form", "spoken", "print", "digital", "message"]},
+        "stakes": {"enum": ["low", "medium", "high"]},
+        "region": {"enum": ["taiwan", "hong_kong", "mainland", "overseas", "global"]},
+        "purpose": {"enum": ["inform", "narrate", "persuade", "explain", "request", "refuse", "report", "reflect", "entertain", "commemorate"]}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"event_type": {"const": "choice_recorded"}}},
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["layer", "axis", "a_value", "b_value", "choice", "chosen_value", "context", "task_id", "weight", "source"],
+            "properties": {
+              "layer": {"$ref": "#/$defs/layer"},
+              "axis": {"$ref": "#/$defs/axis"},
+              "a_value": {"$ref": "#/$defs/value"},
+              "b_value": {"$ref": "#/$defs/value"},
+              "choice": {"enum": ["a", "b", "skip"]},
+              "chosen_value": {"oneOf": [{"$ref": "#/$defs/value"}, {"type": "null"}]},
+              "context": {"$ref": "#/$defs/context"},
+              "task_id": {"type": "string", "format": "uuid"},
+              "weight": {"enum": [0.8, 1.0]},
+              "source": {"enum": ["explicit_choice", "manual_confirmed_edit"]}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"event_type": {"const": "declaration_recorded"}}},
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["layer", "axis", "value", "context", "task_id", "weight", "source"],
+            "properties": {
+              "layer": {"$ref": "#/$defs/layer"},
+              "axis": {"$ref": "#/$defs/axis"},
+              "value": {"$ref": "#/$defs/value"},
+              "context": {"$ref": "#/$defs/context"},
+              "task_id": {"type": "string", "format": "uuid"},
+              "weight": {"enum": [0.8, 1.2]},
+              "source": {"enum": ["explicit_declaration", "manual_confirmed_edit", "advanced_annotated"]}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"event_type": {"const": "event_undone"}}},
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["target_event_id"],
+            "properties": {"target_event_id": {"type": "string", "format": "uuid"}}
+          }
+        }
+      }
+    }
+  ]
+}
