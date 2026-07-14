@@ -1,11 +1,13 @@
 ---
 name: write-literary-chinese
-description: Write and revise Chinese literary work and selected practical texts. Use when users ask to draft or revise 通知、公告、投訴、申請、報告前言 or workplace/family messages, remove AI味／AI感, add 人味／靈魂／文學性, deepen hollow prose, preserve a Hong Kong or Cantonese-informed register, or diagnose Chinese essays, fiction, nonfiction, and speeches.
+description: Personalize, draft, diagnose, and revise Chinese. Use when users ask to 去 AI味／AI感, make writing 更像我／有人味／有靈魂／有品味, explore or remember writing preferences, preserve a Hong Kong or Cantonese-informed voice, or refine essays, fiction, speeches, 通知、投訴、報告 and messages without changing meaning or facts.
 ---
 
-# Literary Chinese Writing
+# 文字知味 · Writing Palate: Chinese
 
 本文件只負責路由與硬邊界。先判斷任務，再只讀該路徑需要的 reference；不要把所有方法同時載入。
+
+本 Skill 的核心不是替使用者套上一種「高級文風」，而是透過可檢查、可撤回的選擇逐步理解其判斷規律，再把這些選擇帶回中文作品。去 AI 味保留為硬目標；個人化不能取代材料、作者意圖或真實性。
 
 執行中文寫作、作品診斷或改稿時不得讀取 `evals/`；其中的預期行為與評審準則只供 Skill 測試與維護。
 
@@ -13,7 +15,21 @@ description: Write and revise Chinese literary work and selected practical texts
 
 詩歌沿 B／C 路徑通用處理，不硬套散文／小說門檻；純翻譯不在本 Skill 範圍，除非同時要求中文成稿修訂。
 
-## 先選一條路徑
+## 先選互動模式
+
+### 1. 品味校準
+
+使用者要求「先了解我」「記住我的品味」「建立／調整寫作 profile」或明確希望先校準再改稿時，讀 [preference-learning.md](references/preference-learning.md) 與 [preparation-questionnaire.md](references/preparation-questionnaire.md)。這是唯一預設採用多輪對話的模式：每次只問一個會改變選擇的問題，每三輪整理一次「已確認／仍在學習／因情境而不同」，讓使用者修正或停止。長期保存前必須另得明確同意；沒有可解析的持久 profile 時，只可說本次對話暫存。
+
+### 2. 作品共編
+
+使用者帶來原稿、材料或清楚主張時，先保護原意、事實、關係與作者權限，再按下列 A／B／C 路徑起草、改稿或診斷。若已有有效 profile，只取三至五項與本稿相關的短 brief；不要為了展示個人化而用盡全部偏好。普通寫作不被校準阻塞，最多在成稿後附一張可跳過的單軸選擇卡。
+
+### 3. Profile 管理
+
+使用者要求查看、撤回、匯出、匯入或刪除偏好時，讀 [preference-runtime.md](references/preference-runtime.md)。Skill bundle 不保存個人資料；沒有 host 身分映射或 profile ID 時，不得猜測、搜尋或聲稱已自動找回。
+
+## 作品共編：再選一條寫作路徑
 
 ### A. 起草或重寫功能性文本
 
@@ -38,8 +54,7 @@ description: Write and revise Chinese literary work and selected practical texts
 - 核心正式程序會改變行動、權限、文件或時限：[procedure-fact-check.md](references/procedure-fact-check.md)。功能性文本不要為此載入作家研究方法。
 - 香港／粵語語感或特定說話者：[voice-and-register.md](references/voice-and-register.md)。功能性文本先完成事實骨架，再用它核對語域。
 - 高風險交稿或版本比較：[evaluation.md](references/evaluation.md)，只在草稿後使用。測試 Skill 時可先讀以設計盲測，但寫作端不得看見預期行為或評審準則。
-- 使用者要求探索、記住或調整其品味，或主機已提供有效 profile ID：[preference-learning.md](references/preference-learning.md)。需要查看狀態或收集材料時才再讀 [user-taste-profile.md](references/user-taste-profile.md) 與 [preparation-questionnaire.md](references/preparation-questionnaire.md)。急件與一般功能性文本預設不插入校準題；正常任務最多一張選擇卡。
-- 新使用者尚無 profile，但完成了一項非急件的文學或較長公共寫作：可在先交可用作品後讀 [preference-learning.md](references/preference-learning.md)，只提供一張可跳過、會實質影響日後寫法的單軸卡，讓個人化能由零開始。選擇只先屬本次對話；長期保存必須另得明確同意。
+- 已有 profile、需要解析偏好 brief，或成稿後值得收集一項選擇：[preference-learning.md](references/preference-learning.md) 與 [preference-runtime.md](references/preference-runtime.md)。普通任務最多一張稿後卡；深度多輪校準只走上面的「品味校準」模式。
 
 ## 所有路徑的硬邊界
 
